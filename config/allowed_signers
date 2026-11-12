@@ -1,0 +1,5 @@
+# Public keys of the humans who may decide approval requests (ssh allowed_signers format):
+#   <principal> namespaces="approval-gate" <key type> <public key>
+# Add an approver's key (generated and kept on the APPROVER's machine, never on this host), e.g.:
+#   owner namespaces="approval-gate" ssh-ed25519 AAAA...
+# Empty = fail-closed: nobody can decide anything.
