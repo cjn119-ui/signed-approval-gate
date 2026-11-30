@@ -2,7 +2,7 @@
 
 A human-in-the-loop approval gate for automated systems, where a "yes" counts only if it carries an **SSH signature from a key that is not on the machine running the automation**. The signature covers the request's identity, the decision, and a hash of the evidence the approver was shown. Stored decisions are re-verified every time they are read, so an edited ledger row can't masquerade as an approval.
 
-> **Provenance.** This repository was extracted and rewritten from a larger production system (an autonomous-agent supervisor). It reimplements one piece of that system and is not the running code itself; the supervisor, its scheduler and its workflows are not included.
+> **Provenance.** This repository was extracted and rewritten from a larger personal live system. It reimplements one piece of that system and is not the running code itself; the supervisor, its scheduler and its workflows are not included.
 
 ## Problem
 
@@ -66,12 +66,12 @@ Each security property has a test that fails if the property is removed (I verif
 - **No new crypto, no new dependency.** `ssh-keygen -Y` already implements well-reviewed signature formats and allowed-signers semantics.
 - **Trust is recomputed, not stored.** `approved` in the table is a claim; `verified_status` is the answer. Revoking a key retroactively un-trusts what it approved.
 - **Names are a second, independent barrier.** Agent identities are refused by name *and* can't produce signatures; neither check depends on the other.
-- **Overrides can't reach production.** A test-only signer override requires an explicit flag and a ledger provably different (by file identity, not path spelling) from the production ledger; a pinned system file beats everything.
+- **Overrides can't reach production.** A test-only signer override requires an explicit flag and a ledger provably different (by file identity, not path spelling) from the personal live system ledger; a pinned system file beats everything.
 - **Limits, stated plainly**: this protects the integrity of decisions, not the host. An attacker who can modify the gate code or the pinned signer file wins; keep both root-owned. It does not hide request contents, and approvers must read the challenge they sign.
 
 ## Provenance and authorship
 
-I wrote the requirements, architecture and tests, and directed AI coding agents (Claude Code and Codex) to write the code. This repository is extracted and rewritten from a larger private production system, not the running code itself.
+Implementation and tests were substantially written by AI coding agents (Claude Code, Codex); I defined the requirements and architecture, directed the work, and reviewed and accepted the results. This public reference implementation is extracted from a larger private operational system, not the running code itself.
 
 ## License
 
@@ -81,4 +81,4 @@ MIT
 
 ## About this project
 
-This repository is a **public reference implementation**; the larger operational system it was extracted from is private and not published here. Implementation was substantially AI-assisted (Claude Code and Codex) under my requirements, design direction, testing and review; see [authorship and verification notes](https://github.com/cjn119-ui/ai-engineering-portfolio/blob/main/docs/contributions.md). Part of my [AI engineering portfolio](https://github.com/cjn119-ui/ai-engineering-portfolio) ([site](https://cjn119-ui.github.io/ai-engineering-portfolio/)).
+This repository is a **public reference implementation**; the larger operational system it was extracted from is private and not published here. Part of my [AI engineering portfolio](https://github.com/cjn119-ui/ai-engineering-portfolio) ([site](https://cjn119-ui.github.io/ai-engineering-portfolio/)).
