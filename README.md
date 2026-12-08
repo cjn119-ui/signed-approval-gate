@@ -1,5 +1,7 @@
 # signed-approval-gate
 
+[![tests](https://github.com/cjn119-ui/signed-approval-gate/actions/workflows/tests.yml/badge.svg)](https://github.com/cjn119-ui/signed-approval-gate/actions/workflows/tests.yml)
+
 A human-in-the-loop approval gate for automated systems, where a "yes" counts only if it carries an **SSH signature from a key that is not on the machine running the automation**. The signature covers the request's identity, the decision, and a hash of the evidence the approver was shown. Stored decisions are re-verified every time they are read, so an edited ledger row can't masquerade as an approval.
 
 > **Provenance.** This repository was extracted and rewritten from a larger personal live system. It reimplements one piece of that system and is not the running code itself; the supervisor, its scheduler and its workflows are not included.
